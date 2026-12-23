@@ -17,19 +17,7 @@
   footer { border-top:1px solid var(--line); padding:22px; text-align:center; color:var(--dim); font-size:14px; }
   a { color:var(--gold); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  .links { margin-top:40px; display:flex; gap:18px; flex-wrap:wrap; }
-  form { margin-top:32px; max-width:440px; }
-  label { display:block; font-weight:600; margin-bottom:10px; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; }
-  input, button { font:inherit; min-height:48px; border-radius:10px; }
-  input { flex:1 1 220px; min-width:0; padding:0 14px; color:var(--ink); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.4); }
-  input::placeholder { color:var(--dim); }
-  button { flex:0 0 auto; padding:0 20px; font-weight:600; color:var(--bg); background:var(--ink); border:0; cursor:pointer; }
-  button:disabled { opacity:.6; cursor:default; }
-  input:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
-  .fine { color:var(--dim); font-size:14px; margin:12px 0 0; }
-  #status { margin:12px 0 0; }
-  #status:empty { display:none; }
+  .links { margin-top:24px; display:flex; gap:18px; flex-wrap:wrap; }
 </style>
 </head>
 <body>
@@ -37,15 +25,6 @@
     <div class="brand">Caivo</div>
     <p class="tag">An evidence-based performance coach. One habit at a time, with honest science behind every recommendation.</p>
     <p class="note">Coming to the App Store and Google Play.</p>
-    <form id="waitlist" method="post">
-      <label for="email">Get one email when it launches</label>
-      <div class="row">
-        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" />
-        <button>Join the waitlist</button>
-      </div>
-      <p class="fine">Mason Koponyas, who makes Caivo, will email you once, at launch. You can withdraw at any time: write to <a href="mailto:support@caivo.ca">support@caivo.ca</a>.</p>
-    </form>
-    <p id="status" role="status"></p>
     <div class="links">
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
@@ -53,37 +32,5 @@
     </div>
   </main>
   <footer>Caivo · Calgary, Alberta, Canada</footer>
-  <script>
-    // The key is Supabase's publishable key. It can add a row to the waitlist and
-    // never read one back (supabase/migrations/0020_waitlist.sql in the app repo).
-    const form = document.getElementById("waitlist");
-    const status = document.getElementById("status");
-    const button = form.querySelector("button");
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      button.disabled = true;
-      status.textContent = "";
-      // caivo.ca/?s=ig in the Instagram bio shows which link people came from.
-      const source = new URLSearchParams(location.search).get("s")?.slice(0, 40) || null;
-      let code = 0;
-      try {
-        const res = await fetch("https://iijynvrptqjpqkhhhadv.supabase.co/rest/v1/waitlist", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", apikey: "sb_publishable_2t5kN_cd8MweBm3okLedIA_TQMwC83B", Prefer: "return=minimal" },
-          body: JSON.stringify({ email: form.email.value.trim(), source }),
-        });
-        code = res.status;
-      } catch {}
-      button.disabled = false;
-      if (code === 201) {
-        form.hidden = true;
-        status.textContent = "You are on the list. We will email you once, when Caivo launches.";
-      } else if (code === 400) {
-        status.textContent = "That address does not look right. Please check it and try again.";
-      } else {
-        status.textContent = "That did not work. Please check your connection and try again.";
-      }
-    });
-  </script>
 </body>
 </html>
