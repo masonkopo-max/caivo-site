@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["FTUKSU54JB.com.biostack.app"],
+        "components": [
+          { "/": "/", "?": { "add": "?*" } },
+          { "/": "/add/*" }
+        ]
+      }
+    ]
+  }
+}
